@@ -260,3 +260,7 @@ h1 .what{display:block;width:max-content;max-width:calc(100vw - 2*var(--side));w
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .find label{font-size:clamp(22px,3vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
 @media(max-width:480px){.find input{font-size:clamp(18px,6vw,26px)}}
+/* home: plant photo, shorter, cropped from the top so the workers and drums stay in view */
+.ind>img{height:clamp(260px,35vw,620px);object-position:50% 72%}
+@media(min-width:1800px){.ind>img{object-position:50% 60%}}
+@media(min-width:2200px){.ind>img{object-position:50% 46%}}
