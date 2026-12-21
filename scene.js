@@ -65,10 +65,13 @@ const frustum = (l, w, near) => { const q = l.shadow.camera; q.left = -w; q.righ
 // ---------- hero: a yard of blue drums, one lifted out
 if ($('sea')) try {
   const cv = $('sea'), { r, s, c, l } = stage(cv, 30);
+  // Solid backdrop: the canvas fully covers the still photo of the yard behind it (.hero in style.css),
+  // so that photo only shows while the canvas is loading or running late.
+  r.setClearColor(BG, 1);
   s.fog = new T.Fog(BG, 9.5, 17); l.position.set(-4, 8, 5); frustum(l, 8.5, 6);
   const MAX = 570, yard = [];
   const inst = [[drumGLow, blue], [bungGLow, blue], [bung2Low, blue]].map(([g, m]) => {
-    const i = new T.InstancedMesh(g, m, MAX); i.castShadow = true; i.frustumCulled = false; s.add(i); return i;
+    const i = new T.InstancedMesh(g, m, MAX); i.castShadow = g === drumGLow; i.frustumCulled = false; s.add(i); return i;
   });
   const star = drum(green); s.add(star);
   const M = new T.Matrix4, O = new T.Vector3, ONE = new T.Vector3(1, 1, 1);
@@ -79,7 +82,7 @@ if ($('sea')) try {
   // instead of rendering at up to 1.75x screen size. If a machine still
   // can't hold frame rate, scale down further in steps (see loop()).
   let maxPr = 1, scale = 1, last = 0, lastRender = 0, lastSc = -1, shadowTick = 0;
-  let adaptFrames = 0, adaptMs = 0;
+  let adaptFrames = 0, adaptMs = 0, prevAvg = 0, settled = false, busy = true, lastTick = 0, lastY = 0;
   const t0 = performance.now();
   const applyPr = () => { r.setPixelRatio(maxPr * scale); r.setSize(cv.clientWidth, cv.clientHeight, false); };
 
@@ -142,21 +145,31 @@ if ($('sea')) try {
     // third frame otherwise — plenty for the hero drum's gentle bob.
     shadowTick++;
     r.shadowMap.needsUpdate = moved || sc !== lastSc || t < 1.6 || shadowTick % 3 === 0;
-    lastSc = sc;
+    lastSc = sc; busy = moved || t < 1.6;
     r.render(s, c);
   }
   const loop = n => {
     raf = vis && !still ? requestAnimationFrame(loop) : 0;
-    if (n - lastRender < 15) return; // cap at ~60fps on high-refresh screens
-    const gap = lastRender ? n - lastRender : 16.7; lastRender = n;
+    const gap = lastTick ? n - lastTick : 16.7; lastTick = n;
+    // ~60fps while the drums move; ~30fps at rest, when only the green drum gently sways
+    if (n - lastRender < (busy || scrollY !== lastY || mouse.x < 5 ? 15 : 31)) return;
+    lastRender = n; lastY = scrollY;
+    adapt(n, gap); // before drawing: changing the resolution wipes the canvas
     frame(n);
+  };
+  const adapt = (n, gap) => {
+    if (settled) return;
     // Adaptive resolution: after a warm-up, if frames are consistently
     // missing 60fps, step the render scale down until they don't.
     if (n - t0 < 2500 || gap > 100) { adaptFrames = 0; adaptMs = 0; return; }
     adaptFrames++; adaptMs += gap;
     if (adaptFrames >= 40) {
-      if (adaptMs / adaptFrames > 21 && scale > .62) { scale = Math.max(.62, scale * .82); applyPr(); }
-      adaptFrames = 0; adaptMs = 0;
+      const avg = adaptMs / adaptFrames; adaptFrames = 0; adaptMs = 0;
+      // Fewer pixels did not help, so the browser itself is limiting the rate
+      // (battery saver, 30 Hz screen): go back up a step and stay sharp.
+      if (prevAvg && avg > prevAvg * .92) { scale = Math.min(1, scale / .82); settled = true; applyPr(); }
+      else if (avg > 21 && scale > .62) { prevAvg = avg; scale = Math.max(.62, scale * .82); applyPr(); }
+      else prevAvg = 0;
     }
   };
   const ro = new ResizeObserver(size); ro.observe(cv);
