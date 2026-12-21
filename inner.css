@@ -110,3 +110,7 @@ h2.sm{font-size:clamp(24px,2.3vw,32px);letter-spacing:-.025em;line-height:1.1}
 #view .nb,#home .nb{white-space:nowrap}
 #tray{outline:1px solid #ffffff59}
 .dir .two{grid-template-columns:minmax(0,1fr)}
+/* two white sections in a row share one gap instead of stacking two */
+:root{--join:clamp(40px,4.2vw,64px)}
+section.pad:has(+.sv),section.pad:has(+.rel){padding-bottom:var(--join)}
+.pad+.sv,.pad+.rel>.pad{padding-top:var(--join)}
