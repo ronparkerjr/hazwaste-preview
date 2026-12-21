@@ -196,7 +196,7 @@ form.q>#done{padding:16px 18px;background:#e6f3e0;border-radius:4px;color:var(--
 /* footer */
 .ft .in{padding-block:64px 40px}
 .ft .g{display:grid;grid-template-columns:1.5fr 1fr 1.3fr 1.1fr;gap:36px}
-.ft img{width:250px}
+.ft img{width:250px;height:auto}
 .ft p{margin-top:18px;max-width:34ch}
 .ft h3{font-size:18px;margin-bottom:8px}
 .ft li a{text-decoration:none;display:inline-block;padding:5px 0;overflow-wrap:anywhere}
