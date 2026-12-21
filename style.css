@@ -36,7 +36,7 @@ header .btn{min-height:46px}
 /* hero */
 .hero{position:relative;background:var(--blue);color:#fff;height:calc(100svh - 80px);min-height:680px;max-height:1050px;overflow:hidden}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero.flat{background:linear-gradient(#00419a 30%,#00419a99),url(img/industrial-dock-drums.jpg) center/cover}
+.hero.flat{background:linear-gradient(#00419a 30%,#00419a99),url(img/plant-drums.jpg) center/cover}
 .hero .in{position:relative;padding-top:clamp(34px,6.4vh,76px);pointer-events:none}
 .hero .in>*{pointer-events:auto}
 .hero h1{max-width:9.6em}
