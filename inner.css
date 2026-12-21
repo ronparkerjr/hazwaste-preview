@@ -177,7 +177,7 @@ header nav .sub a::after{display:none}
 header nav .dd.open>a::after{transform:none}
 #menu nav{max-height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain}
 #menu .dd{display:grid;grid-template-columns:1fr 48px}
-#menu .dd+.dd,#menu .dd+a{border-top:1px solid var(--line)}
+#menu .dd+.dd,#menu a+.dd,#menu .dd+a{border-top:1px solid var(--line)}
 #menu .dd button{margin-right:-14px}
 #menu .sub{display:none;grid-column:1/-1;padding-bottom:16px}
 #menu .dd.open .sub{display:block}
