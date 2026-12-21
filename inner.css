@@ -123,3 +123,9 @@ section.pad:has(+.sv),section.pad:has(+.rel){padding-bottom:var(--join)}
 /* quote section opens close under the header */
 .qt.pad{padding-top:clamp(32px,3.2vw,48px)}
 @media(max-width:600px){html{scroll-padding-top:68px}}
+/* phones and tablets: headline, form, then the drum picture and phone number */
+@media(max-width:860px){
+.qt .g{gap:0}.qt .pic{display:contents}
+.qt form.q{order:1;margin-top:26px}
+.qt .load{order:2;margin-top:28px}.qt #cap{order:3}.qt .or{order:4}
+}
