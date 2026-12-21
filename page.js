@@ -5,6 +5,15 @@ const fire = el => el.dispatchEvent(new Event('input', { bubbles: true }));
 const esc = s => s.replace(/&/g, '&amp;');
 const live = !document.body.dataset.page; // exported pages carry data-page and use real links
 
+// ---------- a refresh starts at the top of the page; Back and Forward still return to where you were
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  const top = () => scrollTo({ top: 0, behavior: 'instant' });
+  history.scrollRestoration = 'manual';
+  if (!live && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  top();
+  addEventListener('load', () => { top(); setTimeout(() => history.scrollRestoration = 'auto', 300); });
+}
+
 // ---------- home page lists
 H('logos', [['starbucks', 'Starbucks'], ['chevron', 'Chevron'], ['cintas', 'Cintas'], ['newmark-knight-frank', 'Newmark Knight Frank'], ['drexel-university', 'Drexel University'], ['twin-eagle', 'Twin Eagle'], ['ku-resources', 'KU Resources, Inc.'], ['british-airways', 'British Airways'], ['att', 'AT&amp;T'], ['hampton-university', 'Hampton University']],
   ([f, n]) => `<li><img src="img/client-${f}.png" alt="${n}" loading="lazy"></li>`);
