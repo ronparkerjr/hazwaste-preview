@@ -21,7 +21,7 @@ if (live) {
   H('days', [1, 2, 3, 4, 5, 6, 7], d => `<span>Day ${d}</span>`);
   H('cats', SITE.services, s => `<div class="cat"><h3><a href="#services-${s.slug}">${PAGES.plain(s.title)}</a></h3><div>${s.items.map(x => `<button type="button" class="m" data-pick="${esc(x.name)}" aria-pressed="false">${esc(x.name)}</button>`).join('')}</div></div>`);
   H('il', SITE.industries, e => `<li><h3><a href="#industries-${e.slug}">${PAGES.plain(e.title)}</a></h3><p>${esc(e.blurb)}</p></li>`);
-  H('st', SITE.states, ([n, s, t]) => `<li><h3>${n}${s ? `<span>${s}</span>` : ''}</h3><ul>${t.map(x => `<li data-t="${x[0]}">${x[0]}</li>`).join('')}</ul></li>`);
+  H('st', SITE.states, ([n, s, t]) => `<li><h3>${n}${s ? `<span>${s}</span>` : ''}</h3><ul>${t.map(x => `<li data-t="${x[0]}, ${n}">${x[0]}</li>`).join('')}</ul></li>`);
 }
 
 // ---------- quote draft: what the visitor has picked so far, kept for this browser tab only.
@@ -75,17 +75,16 @@ if ($('look')) $('look').oninput = e => {
 // ---------- service map
 const land = (d, f) => `<path d="${d}" fill="${f}" stroke="#e4edf9" stroke-width="2.5"/>`;
 const drawMaps = () => $$('svg[data-map]:empty').forEach(m => m.innerHTML =
-  land(MAP.near, '#cddbf0') + land(MAP.ny, '#00419a') + land(MAP.pa, '#0a55bd') + land(MAP.nj, '#1c7400') +
-  [['New York', 300, 205], ['Pennsylvania', 118, 432]].map(([n, x, y]) => `<text class="sn" x="${x}" y="${y}" text-anchor="middle">${n}</text>`).join('') +
-  SITE.states.flatMap(s => s[2]).map(([n, lon, lat, d, out]) => {
-    const x = (lon + 80.6) * 74.314, y = (45.1 - lat) * 100;
-    const tx = { l: x - 10, r: out, u: x + 4, d: x }[d], an = { l: 'end', r: 'start' }[d] || 'middle', ty = y + { l: 5, r: 5, u: -11, d: 19 }[d];
-    return `<g class="t" data-t="${n}">${out ? `<path d="M${x} ${y}H${out - 4}"/>` : ''}<circle class="pt" cx="${x}" cy="${y}" r="5.5"/><text x="${tx}" y="${ty}" text-anchor="${an}"${out ? ' class="out"' : ''}>${n}</text></g>`;
+  land(MAP.near, '#cddbf0') + land(MAP.pa, '#0a55bd') + land(MAP.nj, '#1c7400') + land(MAP.md, '#00419a') + land(MAP.nc, '#00419a') + land(MAP.ga, '#0a55bd') +
+  [['Pennsylvania', 400, 82], ['North Carolina', 368, 474], ['Georgia', 108, 628], ['Maryland', 622, 222, 1]].map(([n, x, y, out]) => `<text class="sn${out ? ' out' : ''}" x="${x}" y="${y}" text-anchor="${out ? 'start' : 'middle'}">${n}</text>`).join('') +
+  SITE.states.flatMap(s => s[2].map(t => [s[0], ...t])).map(([s, n, lon, lat, tx, ty, an, out]) => {
+    const x = ((lon + 85.7) * 51.2).toFixed(1), y = ((42.45 - lat) * 64).toFixed(1);
+    return `<g class="t" data-t="${n}, ${s}">${out ? `<path d="M${x} ${y}L${an === 'end' ? tx + 4 : tx - 4} ${ty - 5}"/>` : ''}<circle class="pt" cx="${x}" cy="${y}" r="4.5"/><text x="${tx}" y="${ty}" text-anchor="${an}"${out ? ' class="out"' : ''}>${n}</text></g>`;
   }).join(''));
 drawMaps();
 const hover = on => e => {
   const t = e.target.closest?.('li[data-t],a[data-town]');
-  if (t) $$(`.t[data-t="${t.dataset.t || t.dataset.town}"]`).forEach(g => g.classList.toggle('on', on));
+  if (t) $$(`.t[data-t="${t.dataset.t || `${t.dataset.town}, ${t.dataset.state}`}"]`).forEach(g => g.classList.toggle('on', on));
   const p = on && e.target.closest?.('[data-ph]');
   if (p) $('swap').src = $('swap').src.replace(/[^/]+$/, p.dataset.ph + '.jpg');
 };

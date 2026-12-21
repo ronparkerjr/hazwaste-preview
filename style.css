@@ -143,7 +143,7 @@ figcaption span{color:var(--soft);font-weight:500}
 .ar svg{width:100%;height:auto;overflow:visible}
 .ar text{font:800 13.5px Overpass,Arial,sans-serif;fill:#fff}
 .ar text.out{fill:var(--ink)}
-.ar .sn{font-size:27px;font-weight:900;letter-spacing:-.03em}
+.ar .sn{font-size:23px;font-weight:900;letter-spacing:-.03em}
 .t path{stroke:var(--ink);stroke-width:1.2}
 .ar .pt{fill:var(--leaf);stroke:var(--ink);stroke-width:1.5}
 .t.on circle{r:9}
@@ -225,7 +225,7 @@ header .in{height:68px;gap:14px}header img{width:142px}header .btn{display:none}
 .cl ul{grid-template-columns:repeat(4,minmax(0,1fr))}.cl img{height:54px}
 .il,.ft .g,fieldset{grid-template-columns:minmax(0,1fr)}.ty{grid-template-columns:1fr 1fr}
 .us{gap:14px}.bar{padding-inline:16px;min-height:76px}.us .bar{padding:0;min-height:92px}.days{font-size:14px}
-.t text,.t path{display:none}.ar .sn{font-size:34px}.ar .pt{r:9px}
+.t text,.t path{display:none}.ar .sn{font-size:30px}.ar .sn.out{transform:translate(-40px,14px)}.ar .pt{r:9px}
 #tray{padding-left:16px;gap:12px;font-size:16px}#tray .btn{padding-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
