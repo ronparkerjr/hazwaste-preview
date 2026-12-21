@@ -125,7 +125,7 @@ if ($('about')) new IntersectionObserver(e => {
   $$('header nav a[href$="#about"]').forEach(a => a.classList.toggle('here', e[e.length - 1].isIntersecting));
 }, { rootMargin: '-45% 0px -45%' }).observe($('about'));
 
-// ---------- Services and Industries submenus: hover with a mouse, arrow button for touch and keyboard
+// ---------- Services, Industries and Markets submenus: hover with a mouse, arrow button for touch and keyboard
 $$('.dd').forEach(d => {
   const b = d.querySelector('button');
   let wait;
@@ -155,7 +155,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a) return;
   if (a.closest('#menu')) $('menu').open = false;
-  if (a.dataset.town) { $('city').value = a.dataset.town; $('state').value = a.dataset.state; fire($('city')); fire($('state')); }
+  if (a.dataset.town) { $('city').value = a.dataset.town; $('state').value = a.dataset.state; fire($('city')); fire($('state')); $('qh').textContent = `Your ${a.dataset.town} pickup, quoted today.`; }
   const h = a.getAttribute('href');
   if (h === '#quote') { e.preventDefault(); $('quote').scrollIntoView(); }
   else if (live && h[0] === '#' && h === location.hash) { e.preventDefault(); route(); }
