@@ -160,8 +160,8 @@ figcaption span{color:var(--soft);font-weight:500}
 .qt .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px clamp(30px,5vw,80px);align-items:start}
 .pic{position:sticky;top:104px}
 .pic .lead{margin-top:16px}
-.load{margin:18px 0 0;height:clamp(260px,36vh,400px)}
-.load canvas{width:100%;height:100%;display:block}
+.load{margin:24px 0 20px;height:clamp(260px,40vh,440px)}
+.load img{width:100%;height:100%;display:block;object-fit:cover;border-radius:6px;background:#00357e}
 #cap{font-weight:800;font-size:22px;line-height:1.25}
 .or{margin-top:20px}
 .or a{display:block;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.03em;font-weight:900;line-height:1.2}

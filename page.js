@@ -80,7 +80,8 @@ H('ty', [['steel', '55-gallon steel drum'], ['poly', '55-gallon poly drum'], ['d
 const cap = () => {
   const t = document.querySelector('[name=ty]:checked'), q = Math.max(1, Math.min(999, +$('qty').value || 1));
   $('cap').textContent = `${q} × ${t.nextElementSibling.textContent}, ${$('freq').value.toLowerCase()}`;
-  dispatchEvent(new CustomEvent('load3d', { detail: { t: t.value, q } }));
+  const im = $('load'), src = im.src.replace(/[^/]+$/, `load-${t.value}.jpg`);
+  if (im.src !== src) im.src = src;
 };
 let touched = false; // once the visitor sets the load, page changes leave it alone
 $('form').addEventListener('input', e => { if (/^(ty-|qty)/.test(e.target.id)) touched = true; cap(); });
