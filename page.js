@@ -125,6 +125,29 @@ if ($('about')) new IntersectionObserver(e => {
   $$('header nav a[href$="#about"]').forEach(a => a.classList.toggle('here', e[e.length - 1].isIntersecting));
 }, { rootMargin: '-45% 0px -45%' }).observe($('about'));
 
+// ---------- Services and Industries submenus: hover with a mouse, arrow button for touch and keyboard
+$$('.dd').forEach(d => {
+  const b = d.querySelector('button');
+  let wait;
+  const set = on => { clearTimeout(wait); d.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  const later = (on, ms) => { clearTimeout(wait); wait = setTimeout(set, ms, on); };
+  b.onclick = () => set(!d.classList.contains('open'));
+  if (d.closest('#menu')) return;
+  // short pauses: no flash as the pointer crosses the menu, no slamming shut if it slips off
+  d.onpointerenter = e => { if (e.pointerType === 'mouse') later(true, 90); };
+  d.onpointerleave = e => { if (e.pointerType === 'mouse') later(false, 160); };
+  // with a mouse the panel is already open, so clicking the arrow must not close it
+  b.onclick = e => set(e.detail && d.matches(':hover') && matchMedia('(hover:hover)').matches ? true : !d.classList.contains('open'));
+  d.addEventListener('focusout', e => { if (e.relatedTarget && !d.contains(e.relatedTarget)) set(false); });
+  d.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('pointerdown', e => { if (!d.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !d.classList.contains('open')) return;
+    if (d.contains(document.activeElement)) b.focus();
+    set(false);
+  });
+});
+
 // ---------- clicks shared by every page
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-pick]');
@@ -151,7 +174,7 @@ function route() {
   $('home').hidden = !!p; $('view').hidden = !p;
   document.title = p ? p.title : homeTitle;
   $('qh').textContent = h; $('ql').textContent = l;
-  $$('header nav a').forEach(a => { const t = a.getAttribute('href').slice(1); p && k.split('-')[0] === t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  $$('header nav a').forEach(a => { const t = a.getAttribute('href').slice(1); p && !a.matches('.all') && [k, k.split('-')[0]].includes(t) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   drawMaps(); sync(); preset(p?.load);
   const s = !p && k && k !== 'top' && $(k);
   s ? s.scrollIntoView({ behavior: 'instant' }) : jump(0);
