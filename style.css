@@ -106,7 +106,8 @@ input::placeholder,textarea::placeholder{color:#5b6b88;opacity:1}
 /* why */
 .why{background:var(--green);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .why figure{position:relative;min-height:560px}
-.why figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 30%}
+.why figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:29% 50%}
+@media(min-width:1650px){.why figure img{object-position:18% 50%}}
 .why>div{padding:clamp(64px,8vw,130px) max(5vw,18px) clamp(64px,8vw,130px) clamp(18px,6vw,96px)}
 .yr{display:flex;align-items:flex-end;gap:16px;margin-top:clamp(52px,5.5vw,84px)}
 .yr b{font-size:clamp(110px,16vw,230px);font-weight:900;letter-spacing:-.07em;line-height:.74}
@@ -212,7 +213,7 @@ header .in>nav{display:none}#menu{display:block}header .tel{margin-left:auto}
 .two,.say,.ar .g,.qt .g,.why,.zero,.also{grid-template-columns:minmax(0,1fr)}
 .zero>div+div,.also div+div{border-left:0;border-top:1px solid var(--line)}.also div+div{border-color:#ffffff2e}
 .pic{position:static}.cat{grid-template-columns:minmax(0,1fr)}
-.why figure{min-height:min(110vw,620px)}.ft .g{grid-template-columns:1fr 1fr}
+.why figure{min-height:min(110vw,620px)}.why figure img{object-position:62% 50%}.ft .g{grid-template-columns:1fr 1fr}
 .steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 0 38px}
 .steps li:not(:last-child)::after{top:34px;bottom:-18px;left:8px;right:auto;width:2px;height:auto}
 .yr b{font-size:min(38vw,220px)}
