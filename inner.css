@@ -147,3 +147,5 @@ section.pad:has(+.sv),section.pad:has(+.rel){padding-bottom:var(--join)}
 .sv.pad:has(+.why){padding-bottom:clamp(48px,5vw,76px)}
 .why+.sv{border-top:0;padding-top:clamp(56px,6vw,92px)}
 .why+.sv .find{margin-top:clamp(24px,3vw,40px)}
+.sv.pad:has(+.zero){padding-bottom:clamp(16px,1.8vw,32px)}
+.sv+.zero>div{padding-block:clamp(28px,2.8vw,48px) clamp(40px,4.2vw,68px)}
