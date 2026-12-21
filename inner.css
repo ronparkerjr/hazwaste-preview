@@ -129,3 +129,10 @@ section.pad:has(+.sv),section.pad:has(+.rel){padding-bottom:var(--join)}
 .qt form.q{order:1;margin-top:26px}
 .qt .load{order:2;margin-top:28px}.qt #cap{order:3}.qt .or{order:4}
 }
+/* prompt above the materials list: a solid label that points down at them */
+#hit{position:relative;width:fit-content;max-width:100%;margin:22px 0 34px;padding:15px 24px 12px;background:#1b7800;color:#fff;border-radius:4px;font-size:clamp(19px,1.9vw,26px);font-weight:800;letter-spacing:-.01em;line-height:1.25}
+#hit::after{content:"";position:absolute;left:30px;top:calc(100% - 1px);width:30px;height:15px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
+#hit.no{background:var(--ink)}#hit.no::after{display:none}
+.cat .m::before{content:"+";margin-right:7px;font-weight:800;color:#1b7800}
+.cat .m.hit::before{color:inherit}
+.cat .m[aria-pressed=true]::before{content:"\2713";color:#fff}

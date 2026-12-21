@@ -47,7 +47,8 @@ if ($('look')) $('look').oninput = e => {
     });
     c.classList.toggle('off', !any);
   });
-  $('hit').textContent = !q ? 'Tap any material to add it to your quote.'
+  $('hit').classList.toggle('no', !!q && !cs.size);
+  $('hit').textContent = !q ? 'Tap any material below to add it to your quote.'
     : cs.size ? `Yes. Listed under ${[...cs].join(', ').toLowerCase()}.`
     : 'Not listed by that name. Call (855) 754-3598 and ask us.';
 };
