@@ -220,3 +220,7 @@ form.q>#sent{padding:16px 18px;background:#e6f3e0;border-radius:4px;color:var(--
 /* menu spacing grows with the window; the Markets list opens leftwards so it always fits */
 header .in>nav{gap:clamp(16px,calc((100vw - 1101px)*.09 + 16px),30px)}
 .in>nav #dd-markets{left:-200px}
+/* home: industries, testimonial, map and green sections use the same tight spacing as the rest */
+#home .ind .pad,#home .pad:has(>.say),#home .ar.pad{padding-block:clamp(40px,4.4vw,68px)}
+#home .why>div{padding-block:clamp(40px,4.4vw,70px)}
+#home .yr{margin-top:clamp(34px,3.4vw,54px)}
