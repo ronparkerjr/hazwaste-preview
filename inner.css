@@ -1,7 +1,6 @@
 /* inner pages */
 [hidden]{display:none!important}
 :root{--gut:calc(max(0px,(100cqw - 1320px)/2) + max(5vw,18px))}
-header nav a[aria-current]{color:var(--green)}
 .cat h3 a,.il h3 a{text-decoration:none}
 .cat h3 a:hover,.il h3 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 #view h1{font-size:clamp(44px,6.2vw,96px)}
