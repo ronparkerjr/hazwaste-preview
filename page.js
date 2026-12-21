@@ -15,22 +15,32 @@ if (live) {
   H('st', SITE.states, ([n, s, t]) => `<li><h3>${n}${s ? `<span>${s}</span>` : ''}</h3><ul>${t.map(x => `<li data-t="${x[0]}">${x[0]}</li>`).join('')}</ul></li>`);
 }
 
-// ---------- materials picked for the quote
-const picks = [];
-const sync = () => $$('[data-pick]').forEach(b => {
-  const on = picks.includes(b.dataset.pick);
-  b.setAttribute('aria-pressed', on);
-  if (b.closest('.items')) b.textContent = on ? 'Added' : 'Add to quote';
-});
+// ---------- quote draft: what the visitor has picked so far, kept for this browser tab only.
+// Contact details are never stored.
+const KEY = 'hw-draft';
+let draft;
+const readDraft = () => {
+  draft = { picks: [], waste: '', ty: '', qty: '', hz: '', freq: '', city: '', state: '', town: '', load: '', ...draft };
+  try { Object.assign(draft, JSON.parse(sessionStorage.getItem(KEY))); } catch {}
+};
+const saveDraft = () => { try { sessionStorage.setItem(KEY, JSON.stringify(draft)); } catch {} };
+readDraft();
+const parts = () => draft.waste.split(/;\s*/).map(x => x.trim()).filter(Boolean);
+const sync = () => {
+  $$('[data-pick]').forEach(b => {
+    const on = draft.picks.includes(b.dataset.pick);
+    b.setAttribute('aria-pressed', on);
+    if (b.closest('.items')) b.textContent = on ? 'Added' : 'Add to quote';
+  });
+  const n = draft.picks.length;
+  $('tray').hidden = !n || !!$('form');
+  $('tn').textContent = `${n} material${n === 1 ? '' : 's'} added`;
+};
 const toggle = t => {
-  const w = $('waste'), head = picks.join('; ');
-  // keep whatever the visitor typed after the picked materials
-  const own = (w.value.startsWith(head) ? w.value.slice(head.length) : w.value).replace(/^[;\s]+/, '');
-  picks.includes(t) ? picks.splice(picks.indexOf(t), 1) : picks.push(t);
-  w.value = [picks.join('; '), own].filter(Boolean).join('; ');
-  fire(w); sync();
-  $('tray').hidden = !picks.length;
-  $('tn').textContent = `${picks.length} material${picks.length > 1 ? 's' : ''} added`;
+  const on = draft.picks.includes(t);
+  draft.picks = on ? draft.picks.filter(x => x !== t) : [...draft.picks, t];
+  draft.waste = (on ? parts().filter(x => x !== t) : [...parts(), t]).join('; ');
+  saveDraft(); sync();
 };
 
 if ($('look')) $('look').oninput = e => {
@@ -74,51 +84,63 @@ document.addEventListener('mouseover', hover(true));
 document.addEventListener('mouseout', hover(false));
 document.addEventListener('focusin', hover(true));
 
-// ---------- quote builder
-H('ty', [['steel', '55-gallon steel drum'], ['poly', '55-gallon poly drum'], ['d30', '30-gallon drum'], ['pail', '5-gallon pail'], ['tote', 'Tote (275 / 330 gallon)'], ['box', 'Cubic yard box'], ['bulk', 'Bulk / tanker'], ['other', 'Other / not sure']],
-  ([v, n], i) => `<label><input type="radio" name="ty" id="ty-${v}" value="${v}"${i ? '' : ' checked'}><span>${n}</span></label>`);
+// ---------- quote page
 const cap = () => {
   const t = document.querySelector('[name=ty]:checked'), q = Math.max(1, Math.min(999, +$('qty').value || 1));
   $('cap').textContent = `${q} × ${t.nextElementSibling.textContent}, ${$('freq').value.toLowerCase()}`;
   const im = $('load'), src = im.src.replace(/[^/]+$/, `load-${t.value}.jpg`);
   if (im.src !== src) im.src = src;
 };
-let touched = false; // once the visitor sets the load, page changes leave it alone
-$('form').addEventListener('input', e => { if (/^(ty-|qty)/.test(e.target.id)) touched = true; cap(); });
-$('form').addEventListener('change', cap);
-const step = d => { $('qty').value = Math.max(1, Math.min(999, (+$('qty').value || 0) + d)); fire($('qty')); };
-$('less').onclick = () => step(-1);
-$('more').onclick = () => step(1);
-const preset = load => {
-  if (touched) return;
-  $('ty-' + (load || 'steel')).checked = true;
-  $('qty').value = load === 'bulk' ? 1 : load === 'box' ? 4 : 12;
+const fill = () => {
+  $('waste').value = draft.waste;
+  // until the visitor sets a container, suggest the usual one for the last service or industry they read about
+  const load = draft.ty || draft.load || 'steel';
+  $('ty-' + load).checked = true;
+  $('qty').value = draft.qty || (load === 'bulk' ? 1 : load === 'box' ? 4 : 12);
+  if (draft.hz) $(draft.hz).checked = true;
+  if (draft.freq) $('freq').value = draft.freq;
+  $('city').value = draft.city; $('state').value = draft.state;
+  $('qh').innerHTML = draft.town ? `Your ${draft.town} pickup, quoted today.` : 'Get your <span class="nb">same-day</span> quote.';
   cap();
 };
-preset(document.body.dataset.load);
+const initForm = () => {
+  if (!$('form')) return;
+  H('ty', [['steel', '55-gallon steel drum'], ['poly', '55-gallon poly drum'], ['d30', '30-gallon drum'], ['pail', '5-gallon pail'], ['tote', 'Tote (275 / 330 gallon)'], ['box', 'Cubic yard box'], ['bulk', 'Bulk / tanker'], ['other', 'Other / not sure']],
+    ([v, n]) => `<label><input type="radio" name="ty" id="ty-${v}" value="${v}"><span>${n}</span></label>`);
+  fill();
+  $('form').oninput = e => {
+    const { id, value } = e.target;
+    if (/^ty-/.test(id)) draft.ty = value;
+    else if (/^hz/.test(id)) draft.hz = id;
+    else if (['waste', 'qty', 'freq', 'city', 'state'].includes(id)) draft[id] = value;
+    draft.picks = draft.picks.filter(x => parts().includes(x));
+    if (draft.city !== draft.town) draft.town = '';
+    saveDraft(); cap();
+  };
+  const step = d => { $('qty').value = Math.max(1, Math.min(999, (+$('qty').value || 0) + d)); fire($('qty')); };
+  $('less').onclick = () => step(-1);
+  $('more').onclick = () => step(1);
+  // TODO when going live: post these fields to the company's inbox or CRM, then clear the draft
+  $('form').onsubmit = e => { e.preventDefault(); $('done').hidden = false; };
+};
+const seen = load => { if (load) { draft.load = load; saveDraft(); } };
+if (!live) { seen(document.body.dataset.load); initForm(); }
+sync();
+// the back button can restore a page as it was: catch up with picks made since
+addEventListener('pageshow', e => { if (e.persisted) { readDraft(); if ($('form')) fill(); sync(); } });
 
+// home page box: "6 drums of used solvent" sets the waste, the count and the container
 if ($('ask')) $('ask').onsubmit = e => {
   e.preventDefault();
   const v = $('start').value.trim();
   if (v) {
-    $('waste').value = v;
+    draft.waste = [...draft.picks, v].join('; ');
     const n = v.match(/\b(\d{1,3})\b(?=\D*(drum|tote|pail|box))/i);
-    if (n) {
-      $('qty').value = n[1];
-      const k = { drum: 'steel', tote: 'tote', pail: 'pail', box: 'box' }[n[2].toLowerCase()];
-      $('ty-' + k).checked = true;
-      touched = true;
-    }
-    fire($('waste'));
+    if (n) { draft.qty = n[1]; draft.ty = { drum: 'steel', tote: 'tote', pail: 'pail', box: 'box' }[n[2].toLowerCase()]; }
+    saveDraft();
   }
-  $('quote').scrollIntoView();
-  $(v ? 'state' : 'waste').focus({ preventScroll: true });
+  document.querySelector('header .btn').click();
 };
-// TODO when going live: post these fields to the company's inbox or CRM
-$('form').onsubmit = e => { e.preventDefault(); $('done').hidden = false; };
-
-const quoteSeen = new IntersectionObserver(e => { $('tray').style.visibility = e[0].isIntersecting ? 'hidden' : ''; });
-quoteSeen.observe($('quote'));
 
 // ---------- Services, Industries and Markets submenus: hover with a mouse, arrow button for touch and keyboard
 $$('.dd').forEach(d => {
@@ -150,27 +172,28 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a) return;
   if (a.closest('#menu')) $('menu').open = false;
-  if (a.dataset.town) { $('city').value = a.dataset.town; $('state').value = a.dataset.state; fire($('city')); fire($('state')); $('qh').textContent = `Your ${a.dataset.town} pickup, quoted today.`; }
+  if (a.dataset.town) { draft.city = draft.town = a.dataset.town; draft.state = a.dataset.state; saveDraft(); }
   const h = a.getAttribute('href');
-  if (h === '#quote') { e.preventDefault(); $('quote').scrollIntoView(); }
+  // already on the quote page: update the form in place so nothing typed is lost
+  if ($('form') && (live ? h === '#quote' : a.href === location.href.split(/[?#]/)[0])) { e.preventDefault(); fill(); scrollTo({ top: 0 }); }
   else if (live && h[0] === '#' && h === location.hash) { e.preventDefault(); route(); }
 });
 
 // ---------- single-file preview: the hash picks the page
-const homeTitle = document.title, homeQuote = [$('qh').textContent, $('ql').textContent];
+const homeTitle = document.title, homeQuote = live && [$('gh').textContent, $('gl').textContent];
 let shown = 'home';
 function route() {
   const k = decodeURIComponent(location.hash.slice(1)), p = PAGES.get(k), jump = t => scrollTo({ top: t, behavior: 'instant' });
   if (!p && k && !$('home').contains($(k)) && k !== 'top') return; // an anchor on the current page
-  const [h, l] = p ? p.quote : homeQuote;
+  const [h, l] = p?.quote || homeQuote;
   if (p && shown !== k) $('view').innerHTML = p.html;
   if (!p) $('view').innerHTML = '';
   shown = p ? k : 'home';
   $('home').hidden = !!p; $('view').hidden = !p;
   document.title = p ? p.title : homeTitle;
-  $('qh').textContent = h; $('ql').textContent = l;
-  $$('header nav a').forEach(a => { const t = a.getAttribute('href').slice(1); p && !a.matches('.all') && [k, k.split('-')[0]].includes(t) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-  drawMaps(); sync(); preset(p?.load);
+  $('gh').textContent = h; $('gl').textContent = l; $('go').hidden = k === 'quote';
+  $$('header nav a').forEach(a => { const t = a.getAttribute('href').slice(1); p && !a.matches('.all,[data-town]') && [k, k.split('-')[0]].includes(t) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  drawMaps(); seen(p?.load); initForm(); sync();
   const s = !p && k && k !== 'top' && $(k);
   s ? s.scrollIntoView({ behavior: 'instant' }) : jump(0);
 }
