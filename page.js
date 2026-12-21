@@ -184,6 +184,7 @@ document.addEventListener('click', e => {
 // ---------- single-file preview: the hash picks the page
 const homeTitle = document.title, homeQuote = live && [$('gh').textContent, $('gl').textContent];
 let shown = 'home';
+const mark = k => $$('header nav a').forEach(a => { const t = a.getAttribute('href').slice(1); !a.matches('.all,[data-town]') && [k, k.split('-')[0]].includes(t) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
 function route() {
   const k = decodeURIComponent(location.hash.slice(1)), p = PAGES.get(k), jump = t => scrollTo({ top: t, behavior: 'instant' });
   if (!p && k && !$('home').contains($(k)) && k !== 'top') return; // an anchor on the current page
@@ -194,10 +195,10 @@ function route() {
   $('home').hidden = !!p; $('view').hidden = !p;
   document.title = p ? p.title : homeTitle;
   $('gh').textContent = h; $('gl').textContent = l; $('go').hidden = k === 'quote';
-  $$('header nav a').forEach(a => { const t = a.getAttribute('href').slice(1); p && !a.matches('.all,[data-town]') && [k, k.split('-')[0]].includes(t) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  mark(p ? k : 'top');
   drawMaps(); seen(p?.load); initForm(); sync();
   const s = !p && k && k !== 'top' && $(k);
   s ? s.scrollIntoView({ behavior: 'instant' }) : jump(0);
 }
-if (live) { addEventListener('hashchange', route); if (location.hash) route(); }
+if (live) { addEventListener('hashchange', route); location.hash ? route() : mark('top'); }
 }
