@@ -7,7 +7,7 @@ const live = !document.body.dataset.page; // exported pages carry data-page and 
 
 // ---------- home page lists
 H('logos', [['starbucks', 'Starbucks'], ['chevron', 'Chevron'], ['cintas', 'Cintas'], ['newmark-knight-frank', 'Newmark Knight Frank'], ['drexel-university', 'Drexel University'], ['twin-eagle', 'Twin Eagle'], ['ku-resources', 'KU Resources, Inc.'], ['british-airways', 'British Airways'], ['att', 'AT&amp;T'], ['hampton-university', 'Hampton University']],
-  ([f, n]) => `<li><img src="img/client-${f}.png" alt="${n}"></li>`);
+  ([f, n]) => `<li><img src="img/client-${f}.png" alt="${n}" loading="lazy"></li>`);
 if (live) {
   H('days', [1, 2, 3, 4, 5, 6, 7], d => `<span>Day ${d}</span>`);
   H('cats', SITE.services, s => `<div class="cat"><h3><a href="#services-${s.slug}">${PAGES.plain(s.title)}</a></h3><div>${s.items.map(x => `<button type="button" class="m" data-pick="${esc(x.name)}" aria-pressed="false">${esc(x.name)}</button>`).join('')}</div></div>`);

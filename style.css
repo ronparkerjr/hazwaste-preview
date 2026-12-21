@@ -12,9 +12,9 @@ a{color:inherit}
 img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
-.in{max-width:1320px;margin:auto;padding-inline:max(5vw,18px)}
+.in{max-width:var(--max);margin:auto;padding-inline:var(--side)}
 .pad{padding-block:clamp(72px,10vw,150px)}
-.in.pad{padding-inline:max(5vw,18px)}
+.in.pad{padding-inline:var(--side)}
 .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:60ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px 5px;border:0;border-radius:4px;background:var(--green);color:#fff;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s}
 .btn:hover{background:#145700}
@@ -107,7 +107,7 @@ input::placeholder,textarea::placeholder{color:#5b6b88;opacity:1}
 .why{background:var(--green);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .why figure{position:relative;min-height:560px}
 .why figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 30%}
-.why>div{padding:clamp(64px,8vw,130px) max(5vw,18px) clamp(64px,8vw,130px) clamp(18px,6vw,96px)}
+.why>div{padding:clamp(64px,8vw,130px) var(--side) clamp(64px,8vw,130px) clamp(18px,6vw,96px)}
 .yr{display:flex;align-items:flex-end;gap:16px;margin-top:clamp(52px,5.5vw,84px)}
 .yr b{font-size:clamp(110px,16vw,230px);font-weight:900;letter-spacing:-.07em;line-height:.74}
 .yr span{font-size:clamp(22px,2.4vw,34px);font-weight:800;line-height:1.05}
@@ -116,7 +116,7 @@ input::placeholder,textarea::placeholder{color:#5b6b88;opacity:1}
 .pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;padding-top:30px;border-top:1px solid #ffffff66}
 .pil p{margin-top:6px;font-size:16px}
 .zero{display:grid;grid-template-columns:1fr 1fr}
-.zero>div{padding:clamp(44px,6vw,90px) max(5vw,18px);display:flex;gap:clamp(18px,2.5vw,40px);align-items:center}
+.zero>div{padding:clamp(44px,6vw,90px) var(--side);display:flex;gap:clamp(18px,2.5vw,40px);align-items:center}
 .zero>div+div{border-left:1px solid var(--line)}
 .zero b{flex:none;font-size:clamp(110px,15vw,220px);font-weight:900;line-height:.8;letter-spacing:-.06em;color:var(--blue);padding-top:.1em}
 .zero h3{font-size:clamp(24px,2.6vw,38px);letter-spacing:-.03em;margin-bottom:8px}
