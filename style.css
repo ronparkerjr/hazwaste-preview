@@ -1,6 +1,6 @@
 :root{color-scheme:light;--blue:#00419a;--ink:#001b44;--green:#1c7400;--leaf:#5fd62f;--line:#cfd8e6;--soft:#46587a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
