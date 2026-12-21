@@ -28,7 +28,7 @@ header img{width:196px;height:auto}
 header nav{display:flex;gap:26px;margin-left:auto;font-weight:700;font-size:16px}
 header nav a{text-decoration:none;padding:10px 0}
 header nav a{position:relative}
-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:#1b7800;transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
 header nav a:is(:hover,:focus-visible,[aria-current],.here)::after{transform:none}
 header .tel{color:var(--blue);font-size:19px}
 header .btn{min-height:46px}
@@ -46,7 +46,7 @@ h1 span{white-space:nowrap}
 #menu summary::-webkit-details-marker{display:none}
 #menu i{width:20px;height:14px;border-block:2.5px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/100% 2.5px no-repeat}
 #menu nav{position:absolute;right:0;top:58px;display:grid;gap:0;background:#fff;border-radius:6px;box-shadow:0 18px 50px #001b4455;padding:10px 24px;width:270px;font-size:19px}
-#menu nav a::after{display:none}#menu nav a:is(:hover,[aria-current],.here){text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:3px;text-underline-offset:6px}
+#menu nav a::after{display:none}#menu nav a:is(:hover,[aria-current],.here){text-decoration:underline;text-decoration-color:#1b7800;text-decoration-thickness:3px;text-underline-offset:6px}
 #menu nav a{padding:13px 0 10px}#menu nav a+a{border-top:1px solid var(--line)}
 .what{font-size:clamp(17px,1.5vw,21px);font-weight:700;margin-bottom:18px}
 .hero .lead{margin-top:24px;max-width:46ch}
