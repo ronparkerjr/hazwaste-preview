@@ -255,3 +255,6 @@ header .in{gap:10px}header img{width:124px}header .tel{font-size:15px}
 @media(max-height:500px) and (max-width:860px){.ph>img,.split>img{max-height:120px}}
 @media(max-height:500px) and (min-width:861px){.ph{min-height:330px}}
 header .tel,header .in>a:first-child{flex:none}
+/* home: the first line is part of the main heading */
+h1 .what{display:block;width:max-content;max-width:calc(100vw - 2*var(--side));white-space:normal;letter-spacing:normal;line-height:1.5}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
