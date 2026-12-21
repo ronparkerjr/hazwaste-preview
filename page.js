@@ -120,11 +120,6 @@ $('form').onsubmit = e => { e.preventDefault(); $('done').hidden = false; };
 const quoteSeen = new IntersectionObserver(e => { $('tray').style.visibility = e[0].isIntersecting ? 'hidden' : ''; });
 quoteSeen.observe($('quote'));
 
-// About is a section of the home page: mark its menu item while it fills the middle of the screen
-if ($('about')) new IntersectionObserver(e => {
-  $$('header nav a[href$="#about"]').forEach(a => a.classList.toggle('here', e[e.length - 1].isIntersecting));
-}, { rootMargin: '-45% 0px -45%' }).observe($('about'));
-
 // ---------- Services, Industries and Markets submenus: hover with a mouse, arrow button for touch and keyboard
 $$('.dd').forEach(d => {
   const b = d.querySelector('button');
