@@ -88,11 +88,6 @@ h2.sm{font-size:clamp(24px,2.3vw,32px);letter-spacing:-.025em;line-height:1.1}
 .states ul{margin-top:16px}
 .states a{display:block;padding:15px 0 11px;border-top:1px solid var(--line);text-decoration:none;font-weight:700;font-size:21px;color:var(--blue)}
 .states a:hover{color:#fff;background:var(--blue);padding-left:14px}
-.ct .in{padding-bottom:clamp(56px,7vw,100px)}
-.ct .lead{margin-top:24px}
-.ct h1{max-width:11em}
-.huge{display:inline-block;margin-top:clamp(28px,4vw,56px);font-size:clamp(42px,10.2vw,158px);font-weight:900;letter-spacing:-.055em;line-height:1;text-decoration:none;white-space:nowrap}
-.huge:hover{color:var(--leaf)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,64px)}
 .cards p{margin-top:12px;font-size:20px}
 .cards a{color:var(--blue);font-weight:700;text-underline-offset:4px}
@@ -212,3 +207,13 @@ header nav .dd.open>a::after{transform:none}
 .go .cta{margin-top:24px}
 #view .qt.pad{padding-top:36px}
 #view .qt h1{font-size:clamp(40px,4.8vw,72px)}
+/* contact page */
+.who{margin:30px 0 0}
+.who div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 16px;padding:16px 0 13px;border-top:1px solid #ffffff4d}
+.who dt{font-weight:800}.who dd{margin:0}
+.who a{color:#fff;font-weight:700;text-underline-offset:4px}
+.who .tel{font-size:26px;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap}
+.who .tel:hover{text-decoration:underline}
+form.q>p a{color:var(--blue);font-weight:700}
+form.q>#sent{padding:16px 18px;background:#e6f3e0;border-radius:4px;color:var(--ink);font-weight:600}
+@media(max-width:860px){.who{order:4}}

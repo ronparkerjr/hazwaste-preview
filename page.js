@@ -104,6 +104,8 @@ const fill = () => {
   cap();
 };
 const initForm = () => {
+  // TODO when going live: post the contact form to the company's inbox as well
+  if ($('msg')) $('msg').onsubmit = e => { e.preventDefault(); $('sent').hidden = false; };
   if (!$('form')) return;
   H('ty', [['steel', '55-gallon steel drum'], ['poly', '55-gallon poly drum'], ['d30', '30-gallon drum'], ['pail', '5-gallon pail'], ['tote', 'Tote (275 / 330 gallon)'], ['box', 'Cubic yard box'], ['bulk', 'Bulk / tanker'], ['other', 'Other / not sure']],
     ([v, n]) => `<label><input type="radio" name="ty" id="ty-${v}" value="${v}"><span>${n}</span></label>`);
