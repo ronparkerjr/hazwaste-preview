@@ -82,7 +82,7 @@ input::placeholder,textarea::placeholder{color:#5b6b88;opacity:1}
 
 /* waste finder */
 .sv{border-top:1px solid var(--line)}
-.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(30px,6vw,96px);align-items:end}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(30px,6vw,96px);align-items:start}
 .find{margin-top:clamp(36px,5vw,64px)}
 .find label{font-weight:800;display:block;margin-bottom:6px}
 .find input{width:100%;border:0;border-bottom:4px solid var(--blue);border-radius:0;background:none;padding:14px 0 8px;font-size:clamp(26px,4vw,52px);font-weight:800;letter-spacing:-.03em;color:var(--blue)}
