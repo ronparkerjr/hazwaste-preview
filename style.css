@@ -115,10 +115,11 @@ input::placeholder,textarea::placeholder{color:#5b6b88;opacity:1}
 .why .lead+p{margin-top:16px;max-width:64ch}
 .pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;padding-top:30px;border-top:1px solid #ffffff66}
 .pil p{margin-top:6px;font-size:16px}
-.zero{display:grid;grid-template-columns:1fr 1fr}
-.zero>div{padding:clamp(44px,6vw,90px) var(--side);display:flex;gap:clamp(18px,2.5vw,40px);align-items:center}
+/* same column and inner padding as the .also bar above it, so the zeros sit under its text */
+.zero{display:grid;grid-template-columns:1fr 1fr;max-width:var(--max);margin:auto;padding-inline:var(--side)}
+.zero>div{padding:clamp(44px,6vw,90px) clamp(22px,3vw,44px);display:flex;gap:clamp(18px,2.5vw,40px);align-items:center}
 .zero>div+div{border-left:1px solid var(--line)}
-.zero b{flex:none;font-size:clamp(110px,15vw,220px);font-weight:900;line-height:.8;letter-spacing:-.06em;color:var(--blue);padding-top:.1em}
+.zero b{flex:none;font-size:clamp(110px,15vw,220px);font-weight:900;line-height:.8;letter-spacing:-.06em;color:var(--blue);padding-top:.1em;margin-left:-.06em}
 .zero h3{font-size:clamp(24px,2.6vw,38px);letter-spacing:-.03em;margin-bottom:8px}
 
 /* industries */
@@ -210,7 +211,7 @@ header .in>nav{display:none}#menu{display:block}header .tel{margin-left:auto}
 }
 @media(max-width:860px){
 .two,.say,.ar .g,.qt .g,.why,.zero,.also{grid-template-columns:minmax(0,1fr)}
-.zero>div+div,.also div+div{border-left:0;border-top:1px solid var(--line)}.also div+div{border-color:#ffffff2e}
+.zero>div{padding-inline:0}.zero>div+div,.also div+div{border-left:0;border-top:1px solid var(--line)}.also div+div{border-color:#ffffff2e}
 .pic{position:static}.cat{grid-template-columns:minmax(0,1fr)}
 .why figure{min-height:min(110vw,620px)}.ft .g{grid-template-columns:1fr 1fr}
 .steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 0 38px}
